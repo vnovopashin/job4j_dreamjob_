@@ -56,8 +56,12 @@ public class MemoryVacancyRepository implements VacancyRepository {
     }
 
     @Override
-    public void deleteById(int id) {
-        vacancies.remove(id);
+    public boolean deleteById(int id) {
+        boolean result = vacancies.containsKey(id);
+        if (result) {
+            vacancies.remove(id);
+        }
+        return result;
     }
 
     @Override
