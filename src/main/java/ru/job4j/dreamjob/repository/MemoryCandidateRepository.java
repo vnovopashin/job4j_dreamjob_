@@ -55,16 +55,20 @@ public class MemoryCandidateRepository implements CandidateRepository {
     }
 
     @Override
-    public void deleteById(int id) {
-        candidates.remove(id);
+    public boolean deleteById(int id) {
+        boolean result = candidates.containsKey(id);
+        if (result) {
+            candidates.remove(id);
+        }
+        return result;
     }
 
     @Override
     public boolean update(Candidate candidate) {
         return candidates.computeIfPresent(candidate.getId(),
                 (id, oldCandidate) ->
-                        new Candidate(oldCandidate.getId(), oldCandidate.getName(),
-                                oldCandidate.getDescription(), oldCandidate.getCreationDate())) != null;
+                        new Candidate(oldCandidate.getId(), candidate.getName(),
+                                candidate.getDescription(), candidate.getCreationDate())) != null;
     }
 
     @Override
