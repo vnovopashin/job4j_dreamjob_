@@ -11,7 +11,6 @@ import java.util.Optional;
 
 @Repository
 public class MemoryCandidateRepository implements CandidateRepository {
-    private static final MemoryCandidateRepository INSTANCE = new MemoryCandidateRepository();
 
     private int nextId = 1;
 
@@ -41,10 +40,6 @@ public class MemoryCandidateRepository implements CandidateRepository {
         save(new Candidate(0, "Olga Sokolova",
                 "Java-инженер, наставник и тимлид",
                 LocalDateTime.of(2026, 6, 20, 18, 40)));
-    }
-
-    public static MemoryCandidateRepository getInstance() {
-        return INSTANCE;
     }
 
     @Override
