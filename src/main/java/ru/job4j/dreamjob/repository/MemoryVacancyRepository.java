@@ -19,27 +19,27 @@ public class MemoryVacancyRepository implements VacancyRepository {
     private MemoryVacancyRepository() {
         save(new Vacancy(0, "Intern Java Developer",
                 "Изучает Java под руководством ментора",
-                LocalDateTime.of(2026, 1, 10, 9, 0), false));
+                LocalDateTime.of(2026, 1, 10, 9, 0), false, 1));
 
         save(new Vacancy(0, "Junior Java Developer",
                 "Пишет простые Java-приложения под руководством",
-                LocalDateTime.of(2026, 2, 15, 10, 30), true));
+                LocalDateTime.of(2026, 2, 15, 10, 30), true, 2));
 
         save(new Vacancy(0, "Junior+ Java Developer",
                 "Уверенно решает типовые задачи Java",
-                LocalDateTime.of(2026, 3, 20, 11, 15), true));
+                LocalDateTime.of(2026, 3, 20, 11, 15), true, 3));
 
         save(new Vacancy(0, "Middle Java Developer",
                 "Разрабатывает компоненты и проводит код-ревью",
-                LocalDateTime.of(2026, 4, 5, 14, 45), true));
+                LocalDateTime.of(2026, 4, 5, 14, 45), true, 2));
 
         save(new Vacancy(0, "Middle+ Java Developer",
                 "Проектирует решения и наставляет джуниоров",
-                LocalDateTime.of(2026, 5, 12, 16, 20), true));
+                LocalDateTime.of(2026, 5, 12, 16, 20), true, 1));
 
         save(new Vacancy(0, "Senior Java Developer",
                 "Проектирует архитектуру и наставляет команду",
-                null, true));
+                null, true, 3));
     }
 
     @Override
@@ -61,7 +61,10 @@ public class MemoryVacancyRepository implements VacancyRepository {
     @Override
     public boolean update(Vacancy vacancy) {
         return vacancies.computeIfPresent(vacancy.getId(), (id, oldVacancy) -> {
-            return new Vacancy(oldVacancy.getId(), vacancy.getTitle(), vacancy.getDescription(), vacancy.getCreationDate(), vacancy.getVisible());
+            return new Vacancy(
+                    oldVacancy.getId(), vacancy.getTitle(), vacancy.getDescription(),
+                    vacancy.getCreationDate(), vacancy.getVisible(), vacancy.getCityId()
+            );
         }) != null;
     }
 
