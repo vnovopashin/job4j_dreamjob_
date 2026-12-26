@@ -19,27 +19,27 @@ public class MemoryCandidateRepository implements CandidateRepository {
     private MemoryCandidateRepository() {
         save(new Candidate(0, "Ivan Petrov",
                 "Junior Java-разработчик, ищет первую работу",
-                LocalDateTime.of(2026, 1, 12, 9, 20)));
+                LocalDateTime.of(2026, 1, 12, 9, 20), 1));
 
         save(new Candidate(0, "Anna Smirnova",
                 "Middle Java-разработчик с опытом микросервисов",
-                LocalDateTime.of(2026, 2, 18, 10, 45)));
+                LocalDateTime.of(2026, 2, 18, 10, 45), 2));
 
         save(new Candidate(0, "Dmitry Kuznetsov",
                 "Senior Java-разработчик, эксперт по Spring",
-                LocalDateTime.of(2026, 3, 22, 12, 10)));
+                LocalDateTime.of(2026, 3, 22, 12, 10), 3));
 
         save(new Candidate(0, "Elena Volkova",
                 "Java-разработчик, увлечена высоконагруженными системами",
-                LocalDateTime.of(2026, 4, 8, 14, 35)));
+                LocalDateTime.of(2026, 4, 8, 14, 35), 1));
 
         save(new Candidate(0, "Sergey Morozov",
                 "Backend-разработчик на Java, любит чистый код",
-                LocalDateTime.of(2026, 5, 14, 16, 5)));
+                LocalDateTime.of(2026, 5, 14, 16, 5), 2));
 
         save(new Candidate(0, "Olga Sokolova",
                 "Java-инженер, наставник и тимлид",
-                LocalDateTime.of(2026, 6, 20, 18, 40)));
+                LocalDateTime.of(2026, 6, 20, 18, 40), 3));
     }
 
     @Override
@@ -63,7 +63,7 @@ public class MemoryCandidateRepository implements CandidateRepository {
         return candidates.computeIfPresent(candidate.getId(),
                 (id, oldCandidate) ->
                         new Candidate(oldCandidate.getId(), candidate.getName(),
-                                candidate.getDescription(), candidate.getCreationDate())) != null;
+                                candidate.getDescription(), candidate.getCreationDate(), candidate.getCityId())) != null;
     }
 
     @Override
